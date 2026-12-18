@@ -1,2 +1,21 @@
-scripts/comfyui/*.sh text eol=lf
-scripts/comfyui/*.py text eol=lf
+# 改行コードは LF に統一する（Windows の worktree へ CRLF が混入し、
+# prettier や差分のノイズになるのを防ぐ。既存 checkout では
+# `git add --renormalize .` で作業ツリー側の改行も揃えられる）
+*.md text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.prettierignore text eol=lf
+LICENSE text eol=lf
+*.png binary
+*.jpg binary
