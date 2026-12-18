@@ -1,6 +1,11 @@
 # 改行コードは LF に統一する（Windows の worktree へ CRLF が混入し、
-# prettier や差分のノイズになるのを防ぐ。既存 checkout では
-# `git add --renormalize .` で作業ツリー側の改行も揃えられる）
+# prettier や差分のノイズになるのを防ぐ）
+# 既存 checkout への反映:
+# - `git add --renormalize .` は索引（index）側の正規化のみで、作業ツリーの
+#   改行は変わらない（ローカルの編集も一緒にステージされる点に注意）。
+# - 作業ツリー側も LF に揃えるには、未コミットの変更を先にコミットか
+#   stash で退避してから再 checkout する（例: `git restore --worktree -- .`）。
+#   退避せずに restore すると編集が破棄される。確実なのは新規 clone。
 *.md text eol=lf
 *.mjs text eol=lf
 *.js text eol=lf
